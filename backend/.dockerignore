@@ -1,0 +1,30 @@
+# Python virtual environments & bytecode
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & local environment files (NEVER bake into images)
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases & instance folder (mounted as a persistent volume)
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Tests & caches
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Git & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
