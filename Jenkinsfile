@@ -51,7 +51,7 @@ pipeline {
                     echo Verifying Docker Engine connectivity...
                     docker version --format "Client: {{.Client.Version}} | Server: {{.Server.Version}}"
                     if errorlevel 1 exit /b 1
-                    docker compose version
+                    docker-compose version
                     if errorlevel 1 exit /b 1
                 '''
             }
@@ -122,7 +122,7 @@ pipeline {
                         @echo off
                         copy /Y "%BACKEND_ENV_FILE%" "backend\\.env" >nul
                         if errorlevel 1 exit /b 1
-                        docker compose -f docker-compose.yml config --quiet
+                        docker-compose -f docker-compose.yml config --quiet
                         set RC=%ERRORLEVEL%
                         if exist "backend\\.env" del /f /q "backend\\.env" >nul
                         exit /b %RC%
@@ -138,7 +138,7 @@ pipeline {
                         @echo off
                         copy /Y "%BACKEND_ENV_FILE%" "backend\\.env" >nul
                         if errorlevel 1 exit /b 1
-                        docker compose -f docker-compose.yml build
+                        docker-compose -f docker-compose.yml build
                         set RC=%ERRORLEVEL%
                         if exist "backend\\.env" del /f /q "backend\\.env" >nul
                         if not "%RC%"=="0" exit /b %RC%
@@ -167,11 +167,11 @@ pipeline {
                         copy /Y "%BACKEND_ENV_FILE%" "backend\\.env" >nul
                         if errorlevel 1 exit /b 1
                         REM Deploy newly built images while preserving persistent volume spendwise_db_data
-                        docker compose -f docker-compose.yml up -d --no-build --wait
+                        docker-compose -f docker-compose.yml up -d --no-build --wait
                         set RC=%ERRORLEVEL%
                         if exist "backend\\.env" del /f /q "backend\\.env" >nul
                         if not "%RC%"=="0" exit /b %RC%
-                        docker compose -f docker-compose.yml ps
+                        docker-compose -f docker-compose.yml ps
                     '''
                 }
             }
