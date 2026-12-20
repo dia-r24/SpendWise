@@ -1,3 +1,4 @@
+CI/CD automatic trigger test.
 # SpendWise — Expense & Budget Tracker
 
 A full-stack personal finance management web application built with **React (Vite + Tailwind CSS + Recharts)**, **Python Flask REST API (SQLAlchemy + Flask-Migrate + JWT)**, and **SQLite**.
